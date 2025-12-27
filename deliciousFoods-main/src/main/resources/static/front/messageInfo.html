@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="pragma" content="no-cache"/>
+    <meta http-equiv="content-type" content="no-cache, must-revalidate"/>
+    <meta http-equiv="expires" content="Wed, 26 Feb 1997 08:21:57 GMT"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>趣味答题 - 美食家园</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/my.css" rel="stylesheet">
+    <link href="css/nav.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        [v-cloak] {
+            display: none;
+        }
+
+        /* 全局样式与首页统一 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            color: #333;
+            background-color: #f9f7f5;
+            line-height: 1.7;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 头部样式与首页统一 */
+        .nx-header {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            background-color: white;
+            margin-bottom: 20px;
+        }
+
+        .nav-item a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 6px solid #f9f7f5;
+        }
+
+        /* 答题区域样式 */
+        .quiz-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .quiz-title {
+            font-size: 22px;
+            color: #ff7b00;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+
+        .quiz-title i {
+            margin-right: 10px;
+        }
+
+        .question-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            resize: none;
+            font-size: 15px;
+            line-height: 1.6;
+            transition: border-color 0.3s ease;
+        }
+
+        .question-input:focus {
+            outline: none;
+            border-color: #ffb88a;
+            box-shadow: 0 0 0 3px rgba(255, 123, 0, 0.1);
+        }
+
+        .submit-btn {
+            background: #ff7b00;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .submit-btn:hover {
+            background: #e66a00;
+            transform: translateY(-2px);
+        }
+
+        /* 留言列表样式 */
+        .messages-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .messages-header {
+            background: #fff8f0;
+            padding: 15px 25px;
+            border-bottom: 1px solid #ffe8cc;
+        }
+
+        .messages-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #e65c00;
+            display: flex;
+            align-items: center;
+        }
+
+        .messages-title i {
+            margin-right: 10px;
+            color: #ff7b00;
+        }
+
+        .messages-count {
+            margin-left: 10px;
+            font-size: 14px;
+            color: #ff7b00;
+            background: rgba(255, 123, 0, 0.1);
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .message-item {
+            padding: 20px 25px;
+            border-bottom: 1px dashed #f0f0f0;
+            transition: background-color 0.3s ease;
+        }
+
+        .message-item:last-child {
+            border-bottom: none;
+        }
+
+        .message-item:hover {
+            background-color: #fafafa;
+        }
+
+        .message-header {
+            display: flex;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .message-author {
+            font-weight: bold;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+
+        .message-author i {
+            color: #ff7b00;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .message-content {
+            color: #666;
+            line-height: 1.7;
+            padding-left: 24px;
+        }
+
+        .message-time {
+            color: #999;
+            font-size: 13px;
+            margin-top: 10px;
+            padding-left: 24px;
+        }
+
+        /* 空状态样式 */
+        .empty-messages {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+
+        .empty-messages i {
+            font-size: 60px;
+            color: #ffd0b8;
+            margin-bottom: 20px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-item {
+                flex: 1;
+                text-align: center;
+            }
+
+            .nav-item a {
+                padding: 0 12px;
+                font-size: 14px;
+            }
+
+            .quiz-container, .messages-container {
+                padding: 15px;
+            }
+
+            .message-item {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .nav-item a {
+                padding: 0 8px;
+                font-size: 13px;
+            }
+
+            .quiz-title, .messages-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="wrapper" v-cloak>
+    <div class="container">
+        <!-- 头部导航（与首页完全一致） -->
+        <div class="nx-header">
+            <div class="main-nav"></div>
+        </div>
+        <!-- 头部结束 -->
+    </div>
+
+    <div class="container">
+        <!-- 答题区域 -->
+        <div class="quiz-container">
+            <h3 class="quiz-title"><i class="fa fa-question-circle"></i> 您印象最深的一道美食是什么呢？</h3>
+            <textarea id="message-text" class="question-input" rows="4" placeholder="分享一下您印象最深的美食和故事吧..."></textarea>
+            <div style="text-align: right;">
+                <button class="submit-btn" @click="submitMessage"><i class="fa fa-paper-plane"></i> 发送</button>
+            </div>
+        </div>
+
+        <!-- 留言列表 -->
+        <div class="messages-container">
+            <div class="messages-header">
+                <div class="messages-title">
+                    <i class="fa fa-comments"></i> 食客留言
+                    <span class="messages-count">{{totalMessage}} 条</span>
+                </div>
+            </div>
+
+            <div v-if="messages.length > 0">
+                <div v-for="item in messages" :key="item.id" class="message-item">
+                    <div class="message-header">
+                        <div class="message-author">
+                            <i class="fa fa-user-circle"></i> {{item.name}}
+                        </div>
+                    </div>
+                    <div class="message-content">
+                        {{item.content}}
+                    </div>
+                    <div class="message-time">
+                        <i class="fa fa-clock-o"></i> {{item.time}}
+                    </div>
+                </div>
+            </div>
+
+            <!-- 空状态 -->
+            <div v-else class="empty-messages">
+                <i class="fa fa-comments-o"></i>
+                <div>还没有留言哦，快来成为第一个分享的人吧！</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/jquery-1.10.2.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery.metisMenu.js"></script>
+<script src="js/vue2.6.11/axios.js"></script>
+<script src="js/vue2.6.11/vue.min.js"></script>
+<script src="js/nav-common.js"></script>
+
+<script>
+    Date.prototype.Format = function (fmt) { // author: meizz
+        let o = {
+            "M+": this.getMonth() + 1, // 月份
+            "d+": this.getDate(), // 日
+            "h+": this.getHours(), // 小时
+            "m+": this.getMinutes(), // 分
+            "s+": this.getSeconds(), // 秒
+            "q+": Math.floor((this.getMonth() + 3) / 3), // 季度
+            "S": this.getMilliseconds() // 毫秒
+        };
+        if (/(y+)/.test(fmt))
+            fmt = fmt.replace(RegExp.$1, (this.getFullYear() + "").substr(4 - RegExp.$1.length));
+        for (var k in o)
+            if (new RegExp("(" + k + ")").test(fmt)) fmt = fmt.replace(RegExp.$1, (RegExp.$1.length == 1) ? (o[k]) : (("00" + o[k]).substr(("" + o[k]).length)));
+        return fmt;
+    };
+
+    new Vue({
+        el: '#wrapper',
+        data: {
+            currentPage: 'message', // 当前页面标识
+            messages: [],
+            totalMessage: 0,
+            user: {},
+            isShow: false
+        },
+
+        created: function() {
+            // 获取用户信息
+            axios.get('/auth').then(res => {
+                if (res.data.code === '0') {
+                    this.user = res.data.data;
+                    if (this.user.level !== 3) {
+                        this.isShow = true;
+                    }
+                }
+            }).catch(err => {
+                console.error('获取用户信息失败:', err);
+            });
+
+            // 加载留言
+            this.loadMessages();
+        },
+
+        methods: {
+            loadMessages() {
+                axios.get('/messageInfo').then(res => {
+                    if (res.data.code === '0') {
+                        this.messages = res.data.data;
+                        this.totalMessage = this.messages.length;
+                    } else {
+                        alert(res.data.msg)
+                    }
+                }).catch(err => {
+                    console.error('加载留言失败:', err);
+                    alert('加载留言失败，请稍后重试');
+                });
+            },
+
+            submitMessage() {
+                let user = JSON.parse(localStorage.getItem('user'));
+                if (!user) {
+                    alert('请先登录后再留言');
+                    return;
+                }
+
+                let content = $('#message-text').val().trim();
+                if (!content) {
+                    alert('请输入留言内容');
+                    return;
+                }
+
+                let data = {
+                    content: content,
+                    name: user.name,
+                    time: new Date().Format('yyyy-MM-dd hh:mm:ss')
+                };
+
+                axios.post('/messageInfo', data).then(res => {
+                    $('#message-text').val('');
+                    alert('留言成功，感谢您的分享！');
+                    this.loadMessages();
+                }).catch(err => {
+                    console.error('提交留言失败:', err);
+                    alert('提交留言失败，请稍后重试');
+                });
+            },
+
+            logout() {
+                if (confirm('确定要退出登录吗？')) {
+                    axios.get("/logout").then(res => {
+                        if(res.data.code === '0') {
+                            location.href = '/front/index.html';
+                        } else {
+                            alert(res.data.msg);
+                        }
+                    }).catch(err => {
+                        console.error('退出登录失败:', err);
+                        alert('退出登录失败，请稍后重试');
+                    });
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>

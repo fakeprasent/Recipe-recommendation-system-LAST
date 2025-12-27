@@ -1,0 +1,488 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>注册页面</title>
+
+    <link href="../css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="../css/font-awesome.css" rel="stylesheet"/>
+
+    <style>
+        [v-cloak] {
+            display: none;
+        }
+
+        /* 全局样式 */
+        body {
+            background-color: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                    radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 20%),
+                    radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 20%);
+        }
+
+        /* 注册容器 */
+        .register-container {
+            margin-top: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+
+        /* 标题样式 */
+        .register-title {
+            color: #1e293b;
+            font-weight: 600;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .register-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: #3b82f6;
+            border-radius: 3px;
+        }
+
+        .title-sub {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        /* 注册卡片 */
+        .register-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .register-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-group:focus-within {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .input-group-addon {
+            background-color: #f8fafc;
+            border: none;
+            color: #64748b;
+            width: 45px;
+            justify-content: center;
+        }
+
+        .form-control {
+            border: none;
+            padding: 12px 15px;
+            font-size: 15px;
+            color: #1e293b;
+            box-shadow: none !important;
+        }
+
+        .form-control::placeholder {
+            color: #94a3b8;
+        }
+
+        /* 性别选择样式 */
+        .gender-group {
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            flex: 1;
+        }
+
+        .gender-option {
+            display: flex;
+            align-items: center;
+            margin-right: 25px;
+            cursor: pointer;
+            color: #334155;
+        }
+
+        .gender-option input {
+            margin-right: 8px;
+            accent-color: #3b82f6;
+        }
+
+        /* 角色选择 */
+        .role-label {
+            color: #334155;
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+
+        /* 按钮样式 */
+        .btn-primary {
+            background-color: #3b82f6;
+            border-color: #3b82f6;
+            padding: 10px 30px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+        }
+
+        /* 链接样式 */
+        .link-text {
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .link-text:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
+        /* 分隔线 */
+        .divider {
+            position: relative;
+            height: 1px;
+            background-color: #e2e8f0;
+            margin: 25px 0;
+        }
+
+        /* 错误提示 */
+        .error-message {
+            color: #ef4444;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .register-container {
+                margin-top: 20px;
+            }
+
+            .register-card {
+                padding: 25px 20px;
+            }
+
+            .gender-option {
+                margin-right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="app" class="container register-container" v-cloak>
+    <!-- 标题区域 -->
+    <div class="row text-center">
+        <div class="col-md-12">
+            <h2 class="register-title">欢迎注册</h2>
+            <p class="title-sub">请填写以下信息完成注册</p>
+        </div>
+    </div>
+
+    <!-- 注册表单区域 -->
+    <div class="row">
+        <div class="col-md-4 col-md-offset-4 col-sm-6 col-sm-offset-3 col-xs-10 col-xs-offset-1">
+            <div class="register-card">
+                <form role="form">
+                    <!-- 用户名输入 -->
+                    <div class="form-group">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-user"></i></span>
+                            <input type="text" class="form-control" v-model="user.name"
+                                   placeholder="用户名" @blur="validate('name')">
+                        </div>
+                        <div class="error-message" :class="{show: errors.name}">{{ errors.name }}</div>
+                    </div>
+
+                    <!-- 密码输入 -->
+                    <div class="form-group">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-lock"></i></span>
+                            <input type="password" class="form-control" v-model="user.password"
+                                   placeholder="密码" @blur="validate('password')">
+                        </div>
+                        <div class="error-message" :class="{show: errors.password}">{{ errors.password }}</div>
+                    </div>
+
+                    <!-- 确认密码输入 -->
+                    <div class="form-group">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-lock"></i></span>
+                            <input type="password" class="form-control" v-model="user.newPassword"
+                                   placeholder="确认密码" @blur="validate('newPassword')">
+                        </div>
+                        <div class="error-message" :class="{show: errors.newPassword}">{{ errors.newPassword }}</div>
+                    </div>
+
+                    <!-- 性别选择 -->
+                    <div class="form-group">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-venus-mars"></i></span>
+                            <div class="gender-group">
+                                <label class="gender-option">
+                                    <input type="radio" name="sex" v-model="user.sex" value="男" checked>
+                                    <span>男</span>
+                                </label>
+                                <label class="gender-option">
+                                    <input type="radio" name="sex" v-model="user.sex" value="女">
+                                    <span>女</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 角色选择 -->
+                    <div class="form-group">
+                        <label class="role-label">请选择角色</label>
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-users"></i></span>
+                            <select v-model="user.level" class="form-control" @change="validate('level')">
+                                <option value="" disabled>-- 请选择角色 --</option>
+                                <option v-for="item in authorities" :value="item.level" :key="item.level">
+                                    {{ item.name }}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="error-message" :class="{show: errors.level}">{{ errors.level }}</div>
+                    </div>
+
+                    <!-- 注册按钮 -->
+                    <div style="text-align: center; margin-top: 30px;">
+                        <a href="javascript:void(0)" @click="register" class="btn btn-primary" :class="{disabled: isSubmitting}">
+                            <i class="fa fa-user-plus mr-2"></i>
+                            <span v-if="!isSubmitting">注册</span>
+                            <span v-if="isSubmitting">注册中...</span>
+                        </a>
+                    </div>
+
+                    <!-- 分隔线 -->
+                    <div class="divider"></div>
+
+                    <!-- 登录链接 -->
+                    <div style="text-align: center">
+                        已有账号 ? <a href="login.html" target="_blank" class="link-text">点我登录</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/vue2.6.11/vue.min.js"></script>
+<script src="../js/vue2.6.11/axios.js"></script>
+
+<script>
+    new Vue({
+        el: "#app",
+        data: {
+            user: {
+                name: "",
+                password: "",
+                newPassword: "",
+                sex: "男",
+                level: null
+            },
+            authorities: [],
+            errors: {
+                name: "",
+                password: "",
+                newPassword: "",
+                level: ""
+            },
+            isSubmitting: false
+        },
+        created: function () {
+            this.fetchAuthorities();
+        },
+        methods: {
+            // 获取角色列表
+            fetchAuthorities() {
+                axios.get("/getAuthority").then(res => {
+                    if (res.data.code === '0') {
+                        let list = res.data.data;
+                        this.authorities = list.filter(item => item.level !== 1);
+                        // 如果有角色数据，默认选择第一个
+                        if (this.authorities.length > 0) {
+                            this.user.level = this.authorities[0].level;
+                        }
+                    } else {
+                        this.showError(res.data.msg);
+                    }
+                }).catch(error => {
+                    console.error('获取角色列表失败:', error);
+                    this.showError('获取角色列表失败，请刷新页面重试');
+                });
+            },
+
+            // 表单验证
+            validate(field) {
+                this.errors[field] = "";
+
+                if (field === 'name') {
+                    if (!this.user.name.trim()) {
+                        this.errors.name = "请输入用户名";
+                    } else if (this.user.name.length < 2 || this.user.name.length > 20) {
+                        this.errors.name = "用户名长度必须在2-20位之间";
+                    }
+                }
+
+                if (field === 'password') {
+                    if (!this.user.password) {
+                        this.errors.password = "请输入密码";
+                    } else if (this.user.password.length < 6) {
+                        this.errors.password = "密码长度不能少于6位";
+                    } else if (!/^(?=.*[A-Za-z])(?=.*\d).+$/.test(this.user.password)) {
+                        this.errors.password = "密码必须包含字母和数字";
+                    }
+                }
+
+                if (field === 'newPassword') {
+                    if (!this.user.newPassword) {
+                        this.errors.newPassword = "请输入确认密码";
+                    } else if (this.user.password !== this.user.newPassword) {
+                        this.errors.newPassword = "两次密码输入不一致";
+                    }
+                }
+
+                if (field === 'level' && !this.user.level) {
+                    this.errors.level = "请选择角色";
+                }
+            },
+
+            // 验证所有字段
+            validateAll() {
+                let isValid = true;
+
+                this.validate('name');
+                this.validate('password');
+                this.validate('newPassword');
+                this.validate('level');
+
+                for (let key in this.errors) {
+                    if (this.errors[key]) {
+                        isValid = false;
+                        // 滚动到第一个错误位置
+                        if (document.querySelector(`.error-message.show`)) {
+                            document.querySelector(`.error-message.show`).scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                        break;
+                    }
+                }
+
+                return isValid;
+            },
+
+            // 注册处理
+            register() {
+                if (!this.validateAll()) return;
+
+                this.isSubmitting = true;
+                axios.post('/register', this.user)
+                    .then(res => {
+                        if (res.data.code === '0') {
+                            this.showSuccess("注册成功，即将跳转到登录页面");
+                            localStorage.setItem('user', JSON.stringify(res.data.data));
+                            // 延迟跳转，让用户看到成功提示
+                            setTimeout(() => {
+                                window.location = 'login.html';
+                            }, 2000);
+                        } else {
+                            this.showError(res.data.msg);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('注册失败:', error);
+                        this.showError('注册请求失败，请重试');
+                    })
+                    .finally(() => {
+                        this.isSubmitting = false;
+                    });
+            },
+
+            // 显示错误提示
+            showError(message) {
+                // 创建自定义错误提示
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-danger alert-dismissible fixed-top mt-3 mx-auto';
+                alertDiv.style.maxWidth = '400px';
+                alertDiv.style.zIndex = '1050';
+                alertDiv.innerHTML = `
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <strong>错误!</strong> ${message}
+                `;
+                document.body.appendChild(alertDiv);
+
+                // 3秒后自动关闭
+                setTimeout(() => {
+                    alertDiv.classList.add('fade');
+                    setTimeout(() => alertDiv.remove(), 300);
+                }, 3000);
+            },
+
+            // 显示成功提示
+            showSuccess(message) {
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-success alert-dismissible fixed-top mt-3 mx-auto';
+                alertDiv.style.maxWidth = '400px';
+                alertDiv.style.zIndex = '1050';
+                alertDiv.innerHTML = `
+                    <button type="button" class="close" data-dismiss="alert">&times;</button>
+                    <strong>成功!</strong> ${message}
+                `;
+                document.body.appendChild(alertDiv);
+            }
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="pragma" content="no-cache"/>
+    <meta http-equiv="content-type" content="no-cache, must-revalidate"/>
+    <meta http-equiv="expires" content="Wed, 26 Feb 1997 08:21:57 GMT"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统公告 - 美食家园</title>
+    <link href="/front/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/front/css/my.css" rel="stylesheet">
+    <link href="/front/css/nav.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        /* 全局样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            color: #333;
+            background-color: #f9f7f5;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            border-radius: 3px;
+            background: rgba(255, 123, 0, 0.3);
+            transition: background 0.3s ease;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 123, 0, 0.6);
+        }
+
+        /* 头部样式 */
+        .nx-header {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            background-color: white;
+            margin-bottom: 20px;
+        }
+
+        /* 公告内容区 */
+        .content-wrapper {
+            margin-top: 20px;
+        }
+
+        /* 公告详情面板 */
+        .notice-detail {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .notice-detail:hover {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .notice-header {
+            background-color: #fff8f0;
+            padding: 18px 25px;
+            border-bottom: 1px solid #ffe8cc;
+        }
+
+        .notice-title {
+            font-size: 22px;
+            color: #e65c00;
+            margin: 0;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .notice-time {
+            float: right;
+            color: #888;
+            font-size: 14px;
+            line-height: 30px;
+        }
+
+        .notice-body {
+            padding: 25px;
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .notice-body img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .notice-body iframe {
+            max-width: 100%;
+            height: auto;
+            min-height: 300px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        /* 公告列表面板 */
+        .notice-list-panel {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .list-panel-header {
+            background-color: #fff8f0;
+            padding: 15px 20px;
+            border-bottom: 1px solid #ffe8cc;
+        }
+
+        .list-panel-title {
+            margin: 0;
+            font-size: 18px;
+            color: #e65c00;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .list-panel-title i {
+            margin-right: 8px;
+        }
+
+        .list-panel-body {
+            padding: 10px 0;
+        }
+
+        #notice-box {
+            border: none;
+            box-shadow: none;
+            margin: 0;
+        }
+
+        #notice-item-box {
+            list-style: none;
+            padding: 0;
+        }
+
+        #notice-box li {
+            margin-bottom: 0;
+            border-bottom: 1px dashed #f0f0f0;
+        }
+
+        #notice-box li:last-child {
+            border-bottom: none;
+        }
+
+        #notice-box li a {
+            display: block;
+            padding: 12px 20px;
+            color: #555;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            position: relative;
+            padding-left: 28px;
+        }
+
+        #notice-box li a::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #ddd;
+            transition: background-color 0.3s ease;
+        }
+
+        #notice-box li a:hover {
+            background-color: #fff8f0;
+            color: #ff7b00;
+            padding-left: 32px;
+        }
+
+        #notice-box li a:hover::before {
+            background-color: #ff7b00;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        #notice-box li a.active {
+            background-color: #fff0e0;
+            color: #e65c00;
+            font-weight: bold;
+        }
+
+        #notice-box li a.active::before {
+            background-color: #e65c00;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-item {
+                flex: 1;
+                text-align: center;
+            }
+
+            .nav-item a {
+                padding: 0 10px;
+                font-size: 14px;
+            }
+
+            .notice-header {
+                padding: 15px 15px;
+            }
+
+            .notice-title {
+                font-size: 18px;
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            .notice-time {
+                float: none;
+                display: block;
+                line-height: 1;
+            }
+
+            .notice-body {
+                padding: 15px;
+                font-size: 15px;
+            }
+
+            .list-panel-header {
+                padding: 12px 15px;
+            }
+
+            .list-panel-title {
+                font-size: 16px;
+            }
+
+            #notice-box li a {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="wrapper">
+    <div class="container">
+        <!-- 头部开始 -->
+        <div class="nx-header">
+            <div class="main-nav"></div>
+        </div>
+        <!-- 头部结束 -->
+    </div>
+
+    <div class="container content-wrapper">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="notice-detail">
+                    <div class="notice-header">
+                        <h2 class="notice-title">{{currentAdvertiser.name}}</h2>
+                        <span class="notice-time"><i class="fa fa-clock-o"></i> {{currentAdvertiser.time}}</span>
+                    </div>
+                    <div class="notice-body" id="view-notice-body" v-html="currentAdvertiser.content"></div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="notice-list-panel">
+                    <div class="list-panel-header">
+                        <h3 class="list-panel-title"><i class="fa fa-list-alt"></i> 公告列表</h3>
+                    </div>
+                    <div class="list-panel-body" id="notice-box">
+                        <ul id="notice-item-box">
+                            <li v-for="item in advertiserList" :key="item.id">
+                                <a :href="'advertiserInfo.html?id=' + item.id"
+                                   :class="{active: item.isActive}">
+                                    {{item.name}}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--js库文件-->
+<script src="js/jquery-1.10.2.js"></script>
+<script src="js/vue2.6.11/vue.min.js"></script>
+<script src="js/vue2.6.11/axios.js"></script>
+<script src="js/nav-common.js"></script>
+
+<script>
+    new Vue({
+        el: '#wrapper',
+        data: {
+            user: {},
+            currentId: 0,
+            isShow: false,
+            advertiserList: [],
+            currentAdvertiser: {}
+        },
+
+        created: function () {
+            // 获取用户信息
+            axios.get('/auth').then(res => {
+                if (res.data.code === '0') {
+                    this.user = res.data.data;
+                    if (this.user.level !== 3) {
+                        this.isShow = true;
+                    }
+                }
+            }).catch(err => {
+                console.error('获取用户信息失败:', err);
+            });
+
+            // 获取当前公告ID
+            this.currentId = this.getQueryVariable('id');
+
+            // 加载公告数据
+            this.loadAdvertiserInfo();
+        },
+
+        methods: {
+            // 加载公告信息
+            loadAdvertiserInfo() {
+                axios.get('/advertiserInfo/page/all?pageSize=10')
+                    .then(res => {
+                        if (res.data.code === '0') {
+                            this.advertiserList = res.data.data.list;
+
+                            // 设置当前选中的公告和激活状态
+                            let found = false;
+                            this.advertiserList.forEach(item => {
+                                if(parseInt(this.currentId) === item.id) {
+                                    item.isActive = true;
+                                    this.currentAdvertiser = item;
+                                    found = true;
+                                } else {
+                                    item.isActive = false;
+                                }
+                            });
+
+                            // 如果没有找到对应ID的公告，默认显示第一条
+                            if (!found && this.advertiserList.length > 0) {
+                                this.advertiserList[0].isActive = true;
+                                this.currentAdvertiser = this.advertiserList[0];
+                            }
+                        } else {
+                            alert('加载公告失败: ' + res.data.msg);
+                        }
+                    })
+                    .catch(err => {
+                        console.error('加载公告失败:', err);
+                        alert('加载公告数据失败，请稍后重试');
+                    });
+            },
+
+            // 获取URL参数
+            getQueryVariable(variable) {
+                let query = window.location.search.substring(1);
+                let vars = query.split("&");
+                for (let i = 0; i < vars.length; i++) {
+                    let pair = vars[i].split("=");
+                    if (pair[0] === variable) {
+                        return pair[1];
+                    }
+                }
+                return '1';
+            },
+
+            // 退出登录
+            logout() {
+                if (confirm('确定要退出登录吗？')) {
+                    axios.get("/logout")
+                        .then(res => {
+                            if(res.data.code === '0') {
+                                location.href = '/front/index.html';
+                            } else {
+                                alert(res.data.msg);
+                            }
+                        })
+                        .catch(err => {
+                            console.error('退出登录失败:', err);
+                            alert('退出登录失败，请稍后重试');
+                        });
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>

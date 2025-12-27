@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="pragma" content="no-cache"/>
+    <meta http-equiv="content-type" content="no-cache, must-revalidate"/>
+    <meta http-equiv="expires" content="Wed, 26 Feb 1997 08:21:57 GMT"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>饮食资讯信息</title>
+    <link href="css/swiper-5.4.5/swiper.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/my.css" rel="stylesheet">
+    <link href="css/nav.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #ff8c42;
+            --primary-dark: #e36f20;
+            --accent: #ffbf69;
+            --bg: #f5f7fb;
+            --text-dark: #2f2f2f;
+            --text-light: #6f6f6f;
+            --line: #f0f2f5;
+        }
+
+        [v-cloak] {
+            display: none;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+            background: radial-gradient(circle at top, #fff, var(--bg));
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        .nx-header {
+            margin-top: 20px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .08);
+            overflow: hidden;
+        }
+
+        .page-hero {
+            margin: 35px 0 25px;
+            padding: 30px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 16px 40px rgba(0,0,0,.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .page-hero h1 {
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+
+        .page-hero p {
+            margin: 0;
+            color: var(--text-light);
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-meta span {
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: #fff5eb;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .detail-card {
+            background: #fff;
+            border-radius: 22px;
+            padding: 32px;
+            box-shadow: 0 18px 40px rgba(0,0,0,.1);
+        }
+
+        .detail-meta {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 18px;
+        }
+
+        .detail-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .detail-content {
+            font-size: 16px;
+            color: var(--text-dark);
+            line-height: 1.9;
+            white-space: pre-wrap;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 28px;
+            color: var(--primary-dark);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .main-nav ul {
+                flex-wrap: wrap;
+            }
+
+            .page-hero {
+                padding: 24px;
+            }
+
+            .detail-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="wrapper" v-cloak>
+    <div class="container">
+        <!-- 头部开始 -->
+        <div class="nx-header">
+            <div class="main-nav"></div>
+        </div>
+        <!-- 头部结束 -->
+    </div>
+
+    <div class="container">
+        <div class="page-hero">
+            <div>
+                <h1>{{info.name || '资讯详情'}}</h1>
+                <p v-if="info.tips">#{{info.tips}}#</p>
+                <p v-else>探索饮食趋势、健康饮食与餐桌故事。</p>
+            </div>
+            <div class="hero-meta" v-if="info.id">
+                <span><i class="fa fa-clock-o"></i> {{info.publishTime || info.createTime || info.time || '暂无时间'}}</span>
+                <span v-if="info.author"><i class="fa fa-user-o"></i> {{info.author}}</span>
+                <span><i class="fa fa-eye"></i> 编号 {{info.id}}</span>
+            </div>
+        </div>
+
+        <div class="detail-card" v-if="info.id">
+            <div class="detail-meta">
+                <span><i class="fa fa-calendar-check-o"></i> 发布时间：{{info.publishTime || info.createTime || info.time || '——'}}</span>
+                <span v-if="info.source"><i class="fa fa-link"></i> 来源：{{info.source}}</span>
+            </div>
+            <div class="detail-content">
+                {{info.content || '暂无内容'}}
+            </div>
+            <a class="back-link" href="newsInfo.html">
+                <i class="fa fa-long-arrow-left"></i> 返回资讯列表
+            </a>
+        </div>
+        <div class="detail-card empty-state" v-else>
+            <p>未能找到对应的资讯内容，请返回列表重新选择。</p>
+            <a class="back-link" href="newsInfo.html">
+                <i class="fa fa-long-arrow-left"></i> 返回资讯列表
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="js/jquery-1.10.2.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/jquery.metisMenu.js"></script>
+<script src="js/vue2.6.11/axios.js"></script>
+<script src="js/vue2.6.11/vue.min.js"></script>
+<script src="js/nav-common.js"></script>
+
+<script>
+    new Vue({
+        el: '#wrapper',
+        data: {
+            info: {},
+            detailId: '',
+            user: {},
+            isShow: false
+        },
+        created() {
+            this.fetchUser();
+            this.initDetail();
+        },
+        methods: {
+            fetchUser() {
+            axios.get('/auth').then(res => {
+                if (res.data.code === '0') {
+                    this.user = res.data.data;
+                    if (this.user.level !== 3) {
+                        this.isShow = true;
+                    }
+                }
+                }).catch(() => {});
+            },
+            initDetail() {
+                const params = new URLSearchParams(location.search);
+                this.detailId = params.get('id');
+                if (!this.detailId) {
+                    return;
+                }
+                this.loadDetail();
+        },
+            loadDetail() {
+                axios.get('/newsInfo/' + this.detailId).then(res => {
+                    if (res.data.code === '0') {
+                        this.info = res.data.data || {};
+                    } else {
+                        alert(res.data.msg);
+                    }
+                }).catch(() => {
+                    alert('加载资讯失败，请稍后再试');
+                });
+            },
+            logout() {
+                axios.get("/logout").then(res => {
+                    if(res.data.code === '0') {
+                        location.href = '/front/index.html';
+                    } else {
+                        alert(res.data.msg);
+                    }
+                })
+            }
+        }
+    })
+</script>
+</body>
+</html>

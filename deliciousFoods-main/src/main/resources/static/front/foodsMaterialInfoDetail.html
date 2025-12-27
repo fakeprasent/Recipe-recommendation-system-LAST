@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta http-equiv="pragma" content="no-cache"/>
+    <meta http-equiv="content-type" content="no-cache, must-revalidate"/>
+    <meta http-equiv="expires" content="Wed, 26 Feb 1997 08:21:57 GMT"/>
+    <title>食材详情</title>
+
+    <link href="css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="css/my.css" rel="stylesheet"/>
+    <link href="css/nav.css" rel="stylesheet">
+    <link href="/end/css/quill.snow.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        :root {
+            --primary: #66cc8a;
+            --primary-dark: #3ca867;
+            --accent: #c8f2d8;
+            --bg: #f4fbf7;
+            --text-dark: #1f2a1c;
+            --text-light: #6b776d;
+            --line: #e3efe6;
+        }
+
+        [v-cloak] { display: none; }
+
+        body {
+            margin: 0;
+            font-family: "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            background: radial-gradient(circle at top, #fff, var(--bg));
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        .nx-header {
+            margin-top: 20px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.08);
+            overflow: hidden;
+        }
+
+        .page-hero {
+            margin: 35px 0 25px;
+            padding: 30px;
+            background: #fff;
+            border-radius: 22px;
+            box-shadow: 0 16px 40px rgba(0,0,0,.08);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            row-gap: 12px;
+        }
+
+        .page-hero h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .hero-meta span {
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: #eefcf2;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 24px;
+        }
+
+        .detail-card,
+        .media-card,
+        .comment-card {
+            background: #fff;
+            border-radius: 22px;
+            padding: 26px;
+            box-shadow: 0 15px 35px rgba(0,0,0,.08);
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 14px;
+        }
+
+        .detail-row span.label {
+            width: 90px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .detail-row span.value { flex: 1; }
+
+        .media-card img,
+        .media-card video {
+            width: 100%;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0,0,0,.12);
+        }
+
+        .media-placeholder {
+            text-align: center;
+            padding: 40px;
+            border: 1px dashed var(--line);
+            border-radius: 18px;
+            color: var(--text-light);
+        }
+
+        .comment-card h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .comment-card textarea {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            padding: 12px;
+            resize: none;
+            font-family: inherit;
+        }
+
+        .comment-card button {
+            margin-top: 10px;
+            border: none;
+            border-radius: 999px;
+            padding: 8px 20px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .comment-item {
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            margin-top: 16px;
+        }
+
+        .comment-item .author {
+            font-weight: 700;
+        }
+
+        .comment-item .time {
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        @media (max-width: 992px) {
+            .detail-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+<body>
+<div id="wrapper" v-cloak>
+    <div class="container">
+        <!-- 头部开始 -->
+        <div class="nx-header">
+            <div class="main-nav"></div>
+
+        </div>
+        <!-- 头部结束 -->
+    </div>
+    <div class="container" style="margin-top: 10px">
+        <div class="page-hero">
+            <div>
+                <h1>{{ obj.name || '食材详情' }}</h1>
+                <p>{{ obj.description || '探索食材来源、营养价值与烹饪灵感。' }}</p>
+							</div>
+            <div class="hero-meta" v-if="obj.id">
+                <span><i class="fa fa-user-o"></i> 上传人：{{ obj.userName || '匿名' }}</span>
+                <span><i class="fa fa-cube"></i> 分类：{{ obj.category || '未分类' }}</span>
+                <span><i class="fa fa-hashtag"></i> 编号 {{ obj.id }}</span>
+            </div>
+        </div>
+
+        <div class="detail-layout">
+            <div>
+                <div class="detail-card">
+                    <div class="detail-row">
+                        <span class="label">名称</span>
+                        <span class="value">{{ obj.name }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">介绍</span>
+                        <span class="value">{{ obj.description }}</span>
+                </div>
+                    <div class="detail-row">
+                        <span class="label">产地</span>
+                        <span class="value">{{ obj.origin || '——' }}</span>
+            </div>
+                    <div class="detail-row">
+                        <span class="label">季节</span>
+                        <span class="value">{{ obj.season || '全年' }}</span>
+                    </div>
+                </div>
+
+                <div class="comment-card" v-if="isComment">
+                    <h2><i class="fa fa-comments-o"></i> 食材讨论</h2>
+                    <textarea rows="3" v-model="comment.content" placeholder="记录你的烹饪贴士..."></textarea>
+                    <button @click="add()">发送</button>
+                    <div v-if="comments.length === 0" style="color: var(--text-light); margin-top: 12px;">暂无评论，欢迎补充经验～</div>
+                    <div class="comment-item" v-for="item in comments" :key="item.id">
+                        <div class="author">{{ item.name }}</div>
+                        <div>{{ item.content }}</div>
+                        <div class="time">{{ item.time }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="media-card">
+                    <div v-if="obj.fileType === 'image'">
+                        <img :style="'width:' + imgWidth" :src="fileSrc" alt="">
+                    </div>
+                    <div v-else-if="obj.fileType === 'video'">
+                        <video controls="controls" :src="fileSrc"></video>
+                </div>
+                    <div v-else class="media-placeholder">
+                        该文件暂不支持预览
+                    </div>
+                </div>
+                <div style="margin-top: 16px; text-align: center;">
+                    <a href="foodsMaterialInfo.html" style="color: var(--primary-dark); text-decoration: none;">
+                        <i class="fa fa-long-arrow-left"></i> 返回食材列表
+                    </a>
+                    </div>
+                </div>
+            </div>
+
+        <div v-if="!isComment" style="margin-top: 30px; text-align: center; color: var(--text-light);">
+            暂未开放评论功能。
+        </div>
+    </div>
+</div>
+<script src="js/jquery-1.10.2.js"></script>
+<script src="js/vue2.6.11/vue.min.js"></script>
+<script src="js/vue2.6.11/axios.js"></script>
+<script src="/end/js/quill.js"></script>
+<script src="js/nav-common.js"></script>
+
+<script>
+
+    new Vue({
+        el: '#wrapper',
+        data: {
+            imgWidth: '0px',
+            comments: [],
+            content: '',
+            obj: {},
+            isComment: false,
+            comment: {
+                content: '',
+                foreignId: 0
+            },
+            fileSrc: '',
+            user: {},
+            isShow: false
+        },
+        created() {
+            axios.get('/auth').then(res => {
+                if (res.data.code === '0') {
+                    this.user = res.data.data;
+                    if (this.user.level !== 3) {
+                        this.isShow = true;
+                    }
+                }
+            });
+
+            let id = this.getQueryVariable('id');
+            this.comment.foreignId = id;
+            if (id !== 0) {
+                axios.get('/foodsMaterialInfo/' + id).then(res => {
+                    if (res.data.code === '0') {
+                        let obj = res.data.data;
+                        this.obj = obj;
+                        if (obj.fileName) {
+                            if (/\.(png|jpg|gif|jpeg|webp)$/.test(obj.fileName)) {
+                                this.obj.fileType = 'image';
+                            } else if (/\.mp4$/.test(obj.fileName)) {
+                                this.obj.fileType = 'video';
+                            } else {
+                                this.obj.fileType = 'other';
+                            }
+                            this.fileSrc = '/files/download/' + obj.fileId;
+
+                            let img = new Image();
+                            img.src = this.fileSrc;
+                            let _this = this;
+                            img.onload = function(){
+                                if (img.width > 590) {
+                                    _this.imgWidth = "100%";
+                                } else {
+                                    _this.imgWidth = img.width + "px";
+                                }
+                            };
+                        }
+                        /*richText
+                        $('#view-notice-body').html(obj.content);
+                        richText*/
+                    } else {
+                        alert(res.data.msg)
+                    }
+                });
+                this.loadComments(id);
+            }
+        },
+        methods: {
+            add() {
+                if (this.comment.content === '') {
+                    return;
+                }
+                axios.post('/foodsMaterialInfoComment', this.comment).then(res => {
+                    if (res.data.code === '0') {
+                        this.comment.content = '';
+                        this.loadComments(this.comment.foreignId);
+                    } else {
+                        alert(res.data.msg);
+                    }
+                })
+            },
+            loadComments(id) {
+                axios.get('/foodsMaterialInfoComment/findByForeignId/' + id).then(res => {
+                    if (res.data.code === '0') {
+                        this.comments = res.data.data;
+                    } else {
+                        alert(res.data.msg)
+                    }
+                })
+            },
+            getQueryVariable(key) {
+                let query = window.location.search.substring(1);
+                let vars = query.split("&");
+                for (let i = 0; i < vars.length; i++) {
+                    let pair = vars[i].split("=");
+                    if (pair[0] === key) {
+                        return pair[1];
+                    }
+                }
+                return '';
+            },
+            logout() {
+                axios.get("/logout").then(res => {
+                    if(res.data.code === '0') {
+                        location.href = '/front/index.html';
+                    } else {
+                        msg('error', res.data.msg);
+                    }
+                })
+            }
+        }
+    })
+</script>
+</body>
+</html>

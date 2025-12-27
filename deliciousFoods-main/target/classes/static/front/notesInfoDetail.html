@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta http-equiv="pragma" content="no-cache"/>
+    <meta http-equiv="content-type" content="no-cache, must-revalidate"/>
+    <meta http-equiv="expires" content="Wed, 26 Feb 1997 08:21:57 GMT"/>
+    <title>笔记详情</title>
+
+    <link href="css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="css/my.css" rel="stylesheet"/>
+    <link href="css/nav.css" rel="stylesheet">
+    <link href="/end/css/quill.snow.css" rel="stylesheet">
+    <link href="css/element/index.css" rel="stylesheet"/>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        :root {
+            --primary: #ff8c42;
+            --primary-dark: #e36f20;
+            --accent: #ffbf69;
+            --bg: #f5f7fb;
+            --text-dark: #2f2f2f;
+            --text-light: #6f6f6f;
+            --line: #f0f2f5;
+        }
+
+        [v-cloak] {
+            display: none;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            background: radial-gradient(circle at top, #fff, var(--bg));
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+
+        .nx-header {
+            margin-top: 20px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,.08);
+            overflow: hidden;
+        }
+
+        .page-hero {
+            margin: 35px 0 25px;
+            padding: 30px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 16px 40px rgba(0,0,0,.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            row-gap: 12px;
+        }
+
+        .page-hero h1 {
+            font-size: 32px;
+            margin-bottom: 6px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            color: var(--text-light);
+        }
+
+        .hero-meta span {
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: #fff5eb;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .detail-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 24px;
+        }
+
+        .detail-card,
+        .comment-card,
+        .action-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: 0 12px 35px rgba(0,0,0,.08);
+        }
+
+        .detail-card h3 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        #view-notice-body {
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* 限制笔记内容中的图片大小 */
+        #view-notice-body img,
+        .ql-editor img {
+            max-width: 100%;
+            max-height: 500px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin: 10px 0;
+            display: block;
+        }
+
+        .action-card button {
+            width: 100%;
+            border: none;
+            border-radius: 999px;
+            height: 46px;
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .btn-praise {
+            background: linear-gradient(135deg, #ff6464, #ff2d55);
+            box-shadow: 0 12px 25px rgba(255,45,85,.3);
+        }
+
+        .btn-collect {
+            background: linear-gradient(135deg, var(--primary), #ffa94d);
+            box-shadow: 0 12px 25px rgba(255,140,66,.3);
+        }
+
+        .comment-card h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .comment-input textarea {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid var(--line);
+            padding: 12px;
+            resize: none;
+            font-family: inherit;
+        }
+
+        .comment-input button {
+            margin-top: 10px;
+            border: none;
+            border-radius: 999px;
+            padding: 8px 20px;
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .comment-item {
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+            margin-top: 16px;
+        }
+
+        .comment-item .author {
+            font-weight: 700;
+        }
+
+        .comment-item .time {
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        @media (max-width: 992px) {
+            .detail-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+</head>
+<body>
+<div id="wrapper" v-cloak>
+    <div class="container">
+        <!-- 头部开始 -->
+        <div class="nx-header">
+            <div class="main-nav"></div>
+
+        </div>
+        <!-- 头部结束 -->
+    </div>
+    <div class="container" style="margin-top: 10px">
+        <div class="page-hero">
+            <div>
+                <h1>{{ obj.name || '笔记详情' }}</h1>
+                <p>{{ obj.summary || '记录美食灵感，分享烹饪故事。' }}</p>
+            </div>
+            <div class="hero-meta" v-if="obj.id">
+                <span><i class="fa fa-user-o"></i> {{ obj.userName || '匿名' }}</span>
+                <span><i class="fa fa-clock-o"></i> {{ obj.time || '暂无时间' }}</span>
+                <span><i class="fa fa-bookmark-o"></i> 编号 {{ obj.id }}</span>
+            </div>
+        </div>
+
+        <div class="detail-layout">
+            <div>
+                <div class="detail-card">
+                    <h3>正文内容</h3>
+                    <div class="ql-editor" id="view-notice-body"></div>
+                </div>
+
+                <div class="comment-card" v-if="isComment">
+                    <h2><i class="fa fa-comments-o"></i> 留言讨论</h2>
+                    <div class="comment-input">
+                        <textarea rows="3" v-model="comment.content" placeholder="分享你的灵感..."></textarea>
+                        <button @click="add()">发送</button>
+                    </div>
+                    <div v-if="comments.length === 0" style="color: var(--text-light); margin-top: 12px;">还没有评论，快来抢沙发～</div>
+                    <div class="comment-item" v-for="item in comments" :key="item.id">
+                        <div class="author">{{ item.name }}</div>
+                        <div>{{ item.content }}</div>
+                        <div class="time">{{ item.time }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="action-card">
+                    <button class="btn-praise" @click="praise()">点赞 ({{obj.praiseCount || 0}})</button>
+                    <button class="btn-collect" @click="collect()">收藏 ({{obj.collectCount || 0}})</button>
+                    <a href="notesInfo.html" style="display:inline-flex;justify-content:center;align-items:center;margin-top:6px;color:var(--primary-dark);text-decoration:none;">
+                        <i class="fa fa-long-arrow-left"></i>&nbsp;返回笔记列表
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<script src="js/jquery-1.10.2.js"></script>
+<script src="js/vue2.6.11/vue.min.js"></script>
+<script src="js/vue2.6.11/axios.js"></script>
+<script src="/end/js/quill.js"></script>
+<script src="js/element/index.js"></script>
+<script src="js/nav-common.js"></script>
+
+<script>
+    function msg(type, msg) {
+        Vue.prototype.$message({
+            type: type, // success（成功）、warning（警告）, error(错误)
+            message: msg,
+            duration: 2000,
+            offset: 100,
+            center: true,
+        })
+    }
+    new Vue({
+        el: '#wrapper',
+        data: {
+            imgWidth: '0px',
+            comments: [],
+            content: '',
+            obj: {},
+            isComment: true,
+            comment: {
+                content: '',
+                foreignId: 0
+            },
+            fileSrc: '',
+            user: {},
+            isShow: false
+        },
+        created() {
+            axios.get('/auth').then(res => {
+                if (res.data.code === '0') {
+                    this.user = res.data.data;
+                    if (this.user.level !== 3) {
+                        this.isShow = true;
+                    }
+                }
+            });
+
+            this.load();
+        },
+        methods: {
+            load() {
+                let id = this.getQueryVariable('id');
+                this.comment.foreignId = id;
+                if (id !== 0) {
+                    axios.get('/notesInfo/' + id).then(res => {
+                        if (res.data.code === '0') {
+                            let obj = res.data.data;
+                            this.obj = obj;
+                            if (obj.fileName) {
+                                if (/\.(png|jpg|gif|jpeg|webp)$/.test(obj.fileName)) {
+                                    this.obj.fileType = 'image';
+                                } else if (/\.mp4$/.test(obj.fileName)) {
+                                    this.obj.fileType = 'video';
+                                } else {
+                                    this.obj.fileType = 'other';
+                                }
+                                this.fileSrc = '/files/download/' + obj.fileId;
+
+                                let img = new Image();
+                                img.src = this.fileSrc;
+                                let _this = this;
+                                img.onload = function(){
+                                    if (img.width > 590) {
+                                        _this.imgWidth = "100%";
+                                    } else {
+                                        _this.imgWidth = img.width + "px";
+                                    }
+                                };
+                            }
+
+                            $('#view-notice-body').html(obj.content);
+
+                        } else {
+                            alert(res.data.msg)
+                        }
+                    });
+                    this.loadComments(id);
+                }
+            },
+            add() {
+                if (this.comment.content === '') {
+                    return;
+                }
+                axios.post('/notesInfoComment', this.comment).then(res => {
+                    if (res.data.code === '0') {
+                        this.comment.content = '';
+                        this.loadComments(this.comment.foreignId);
+                    } else {
+                        alert(res.data.msg);
+                    }
+                })
+            },
+            loadComments(id) {
+                axios.get('/notesInfoComment/findByForeignId/' + id).then(res => {
+                    if (res.data.code === '0') {
+                        this.comments = res.data.data;
+                    } else {
+                        alert(res.data.msg)
+                    }
+                })
+            },
+            getQueryVariable(key) {
+                let query = window.location.search.substring(1);
+                let vars = query.split("&");
+                for (let i = 0; i < vars.length; i++) {
+                    let pair = vars[i].split("=");
+                    if (pair[0] === key) {
+                        return pair[1];
+                    }
+                }
+                return '';
+            },
+            logout() {
+                axios.get("/logout").then(res => {
+                    if(res.data.code === '0') {
+                        location.href = '/front/index.html';
+                    } else {
+                        msg('error', res.data.msg);
+                    }
+                })
+            },
+            praise() {
+                if(!this.user || !this.user.name) {
+                    location.href = '/end/page/login.html';
+                    return;
+                }
+                const data = {notesId: this.obj.id, name: this.obj.name};
+                axios.post("/praiseInfo", data).then(res => {
+                    if(res.data.code === '0') {
+                        if(res.data.data.id) {
+                            msg("success", '点赞成功');
+                            this.load();
+                        }
+                    } else {
+                        msg('error', res.data.msg);
+                    }
+                })
+            },
+            collect() {
+                if(!this.user || !this.user.name) {
+                    location.href = '/end/page/login.html';
+                    return;
+                }
+                const data = {notesId: this.obj.id, name: this.obj.name};
+                axios.post("/collectInfo", data).then(res => {
+                    if(res.data.code === '0') {
+                        if(res.data.data.id) {
+                            msg("success", '收藏成功');
+                            this.load();
+                        }
+                    } else {
+                        msg('error', res.data.msg);
+                    }
+                })
+            }
+        }
+    })
+</script>
+</body>
+</html>

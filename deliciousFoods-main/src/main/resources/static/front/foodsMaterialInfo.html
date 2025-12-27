@@ -1,0 +1,437 @@
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="pragma" content="no-cache"/>
+        <meta http-equiv="content-type" content="no-cache, must-revalidate"/>
+        <meta http-equiv="expires" content="Wed, 26 Feb 1997 08:21:57 GMT"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>食材大全 - 美食家园</title>
+        <link href="/front/css/bootstrap.min.css" rel="stylesheet">
+        <link href="/front/css/my.css" rel="stylesheet">
+        <link href="/front/css/nav.css" rel="stylesheet">
+        <link href="css/element/index.css" rel="stylesheet"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+        <style>
+            :root {
+                --primary: #66cc8a;
+                --primary-dark: #3ca867;
+                --accent: #c8f2d8;
+                --bg: #f4fbf7;
+                --text-dark: #1f2a1c;
+                --text-light: #6b776d;
+                --line: #e3efe6;
+            }
+
+            [v-cloak] { display: none; }
+
+            body {
+                margin: 0;
+                font-family: "Microsoft YaHei", "Helvetica Neue", sans-serif;
+                background: radial-gradient(circle at top, #fff, var(--bg));
+                color: var(--text-dark);
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px 40px;
+            }
+
+            .nx-header {
+                margin-top: 20px;
+                background: #fff;
+                border-radius: 18px;
+                box-shadow: 0 15px 40px rgba(0,0,0,.08);
+                overflow: hidden;
+            }
+            .page-hero {
+                margin: 35px 0 25px;
+                padding: 30px;
+                background: #fff;
+                border-radius: 22px;
+                box-shadow: 0 16px 40px rgba(0,0,0,.08);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                row-gap: 12px;
+            }
+
+            .page-hero h1 { margin: 0; font-size: 32px; }
+            .page-hero p { margin: 6px 0 0; color: var(--text-light); }
+
+            .hero-meta {
+                display: flex;
+                gap: 14px;
+                flex-wrap: wrap;
+            }
+
+            .hero-meta span {
+                padding: 8px 18px;
+                border-radius: 999px;
+                background: #eefcf2;
+                color: var(--primary-dark);
+                font-weight: 600;
+            }
+
+            .classify-container {
+                background: #fff;
+                border-radius: 22px;
+                padding: 24px 30px;
+                box-shadow: 0 12px 35px rgba(0,0,0,.08);
+                margin-bottom: 30px;
+            }
+
+            .classify-group + .classify-group {
+                margin-top: 16px;
+                padding-top: 16px;
+                border-top: 1px solid var(--line);
+            }
+
+            .classify-title {
+                font-weight: 700;
+                color: var(--primary-dark);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+
+            .classify-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .classify-tag {
+                padding: 6px 16px;
+                border-radius: 999px;
+                border: 1px solid transparent;
+                background: #f8fcfa;
+                color: var(--text-light);
+                cursor: pointer;
+                transition: all .2s ease;
+            }
+
+            .classify-tag:hover {
+                color: var(--primary-dark);
+                border-color: rgba(102,204,138,.4);
+                background: #f0fff5;
+            }
+
+            .classify-tag.active {
+                color: #fff;
+                background: var(--primary);
+                border-color: var(--primary);
+                box-shadow: 0 6px 18px rgba(102,204,138,.35);
+            }
+
+            .materials-container {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 22px;
+                margin-bottom: 30px;
+            }
+
+            .material-card {
+                display: flex;
+                flex-direction: column;
+                background: #fff;
+                border-radius: 22px;
+                overflow: hidden;
+                box-shadow: 0 15px 35px rgba(0,0,0,.08);
+                color: inherit;
+                text-decoration: none;
+                min-height: 320px;
+            }
+
+            .material-img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+                transition: transform .3s ease;
+            }
+
+            .material-card:hover .material-img {
+                transform: scale(1.05);
+            }
+
+            .material-info {
+                padding: 18px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .material-name {
+                font-size: 18px;
+                font-weight: 700;
+            }
+
+            .material-desc {
+                display: flex;
+                justify-content: space-between;
+                color: var(--text-light);
+                font-size: 14px;
+            }
+
+            .pagination {
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .pagination .page-link {
+                border-radius: 999px !important;
+                border: 1px solid #cfead8;
+                color: var(--primary-dark);
+                padding: 6px 16px;
+            }
+
+            .pagination .page-item.active .page-link,
+            .pagination .page-link:hover {
+                background: var(--primary);
+                border-color: var(--primary);
+                color: #fff;
+            }
+
+            .pagination .page-item.disabled .page-link {
+                background: #f4f4f4;
+                border-color: #eee;
+                color: #bfbfbf;
+            }
+        </style>
+    </head>
+    <body>
+    <div id="wrapper" v-cloak>
+        <div class="container">
+            <!-- 头部开始 -->
+            <div class="nx-header">
+                <div class="main-nav"></div>
+            </div>
+            <!-- 头部结束 -->
+        </div>
+
+        <div class="container">
+            <div class="page-hero">
+                <div>
+                    <h1>四季食材灵感库</h1>
+                    <p>发现当季优选、营养小贴士与适配菜式，让健康饮食更简单。</p>
+                </div>
+                <div class="hero-meta">
+                    <span>共 {{pageInfo.total || 0}} 款食材</span>
+                    <span>每页 {{pageInfo.pageSize || 0}} 条</span>
+                </div>
+            </div>
+            <!-- 食材分类区域 -->
+            <div class="classify-container">
+                <div class="classify-group" v-for="item in classify" :key="item.id">
+                    <div class="classify-title">
+                        <i class="fa fa-th-large"></i> {{item.name}}
+                    </div>
+                    <div class="classify-tags">
+                        <span class="classify-tag"
+                            v-for="subItem in item.subList"
+                            :key="subItem.id"
+                            :class="{active: subItem.id === activeId}"
+                            @click="handleClickClassify(subItem.id)">
+                            {{subItem.name}}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 食材列表 -->
+            <div class="materials-container">
+                <div class="material-item" v-for="(item, index) in tableData" :key="item.id" v-if="index !== 1">
+                    <a :href="'foodsMaterialInfoDetail.html?id='+item.id" class="material-card">
+                        <div style="overflow: hidden; height: 200px;">
+                            <img class="material-img" :src='"/files/download/" + item.fileId' :alt="item.name">
+                        </div>
+                        <div class="material-info">
+                            <div class="material-name">{{item.name}}</div>
+                            <div class="material-desc">
+                                <span class="material-category">{{item.category}}</span>
+                                <span class="material-season">{{item.season}}</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination-container">
+                <nav aria-label="Page navigation example">
+                    <ul class="pagination">
+                        <li class="page-item" :class="{ disabled: preActive }">
+                            <a class="page-link" href="javascript:void(0)" @click="loadTable(pageInfo.pageNum - 1)">上一页</a>
+                        </li>
+                        <li class="page-item" v-if="pageInfo.pageNum > 1">
+                            <a class="page-link" href="javascript:void(0)" @click="loadTable(pageInfo.pageNum - 1)">{{pageInfo.pageNum - 1}}</a>
+                        </li>
+                        <li class="page-item active">
+                            <a class="page-link" href="javascript:void(0)">{{pageInfo.pageNum}}</a>
+                        </li>
+                        <li class="page-item" v-if="pageInfo.hasNextPage">
+                            <a class="page-link" href="javascript:void(0)" @click="loadTable(pageInfo.pageNum + 1)">{{pageInfo.pageNum + 1}}</a>
+                        </li>
+                        <li class="page-item" :class="{ disabled: nextActive }">
+                            <a class="page-link" href="javascript:void(0)" @click="loadTable(pageInfo.hasNextPage? (pageInfo.pageNum + 1) : pageInfo.pageNum)">下一页</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <!-- 预览模态框 -->
+        <div id="myModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="myModalLabel">食材图片预览</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close" @click="cancel">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body" style="text-align: center; min-height: 300px; display: flex; align-items: center; justify-content: center;">
+                        <img id="view-img" v-if="imgShow" :src="url" alt="" style="max-height: 400px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery-1.10.2.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.metisMenu.js"></script>
+    <script src="js/vue2.6.11/axios.js"></script>
+    <script src="js/vue2.6.11/vue.min.js"></script>
+    <script src="js/element/index.js"></script>
+    <script src="js/nav-common.js"></script>
+
+    <script>
+        function msg(type, msg) {
+            Vue.prototype.$message({
+                type: type,
+                message: msg,
+                duration: 2000,
+                offset: 100,
+                center: true,
+            })
+        }
+
+        new Vue({
+            el: '#wrapper',
+            data: {
+                imgShow: true,
+                url: '',
+                tableData: [],
+                pageInfo: {},
+                preActive: true,
+                nextActive: true,
+                user: {},
+                isShow: false,
+                classify: [],
+                activeId: 1,
+            },
+
+            created: function() {
+                // 获取用户信息
+                axios.get('/auth').then(res => {
+                    if (res.data.code === '0') {
+                        this.user = res.data.data;
+                        if (this.user.level !== 3) {
+                            this.isShow = true;
+                        }
+                    }
+                }).catch(err => {
+                    console.error('获取用户信息失败:', err);
+                });
+
+                // 获取食材分类
+                axios.get("/classifyInfo").then(res => {
+                    if (res.data.code === '0') {
+                        this.classify = res.data.data || [];
+                        if(this.classify.length > 0 && this.classify[0].subList && this.classify[0].subList.length > 0) {
+                            this.activeId = this.classify[0].subList[0].id;
+                            this.loadTable(1);
+                        } else {
+                            // 如果没有分类数据，仍然加载食材列表（不筛选分类）
+                            this.loadTable(1);
+                        }
+                    } else {
+                        alert(res.data.msg || '获取分类数据失败');
+                        // 即使分类获取失败，也尝试加载食材列表
+                        this.loadTable(1);
+                    }
+                }).catch(err => {
+                    console.error('获取分类信息失败:', err);
+                    alert('获取分类数据失败，请稍后重试');
+                    // 即使分类获取失败，也尝试加载食材列表
+                    this.loadTable(1);
+                });
+            },
+
+            methods: {
+                // 加载食材数据
+                loadTable(pageNum) {
+                    let url = "/foodsMaterialInfo/page/all?pageNum=" + pageNum;
+                    if (this.activeId) {
+                        url += "&classifyId=" + this.activeId;
+                    }
+                    axios.get(url)
+                        .then(res => {
+                            if (res.data.code === '0') {
+                                this.tableData = res.data.data.list || [];
+                                this.pageInfo = res.data.data || {};
+                                this.preActive = !(this.pageInfo.hasPreviousPage);
+                                this.nextActive = !(this.pageInfo.hasNextPage);
+                            } else {
+                                alert(res.data.msg || '加载食材数据失败');
+                            }
+                        })
+                        .catch(err => {
+                            console.error('加载食材失败:', err);
+                            alert('加载食材数据失败，请稍后重试');
+                        });
+                },
+
+                // 预览图片
+                viewModal: function (data) {
+                    this.url = '/files/download/' + data.fileId;
+                    this.imgShow = true;
+                    $("#myModal").modal('show');
+                },
+
+                // 取消预览
+                cancel: function () {
+                    $("#myModal").modal('hide');
+                },
+
+                // 退出登录
+                logout() {
+                    if (confirm('确定要退出登录吗？')) {
+                        axios.get("/logout").then(res => {
+                            if(res.data.code === '0') {
+                                location.href = '/front/index.html';
+                            } else {
+                                msg('error', res.data.msg);
+                            }
+                        }).catch(err => {
+                            console.error('退出登录失败:', err);
+                            alert('退出登录失败，请稍后重试');
+                        });
+                    }
+                },
+
+                // 切换分类
+                handleClickClassify(classifyId) {
+                    this.activeId = classifyId;
+                    this.loadTable(1);
+                },
+            }
+        });
+    </script>
+    </body>
+    </html>

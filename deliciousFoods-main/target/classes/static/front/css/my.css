@@ -1,0 +1,286 @@
+/* 去除默认样式 - 优化细节 */
+/* 滚动条：仅保留细线条，hover时显示柔和滑块 */
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+::-webkit-scrollbar-track {
+    background: transparent; /* 轨道透明，更简洁 */
+}
+::-webkit-scrollbar-thumb {
+    border-radius: 2px; /* 小圆角更精致 */
+    background: rgba(0, 0, 0, 0.1); /* 浅灰色更柔和 */
+    transition: background 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 102, 0, 0.4); /* hover时变橙色，贴合网站主色调 */
+}
+
+/* 基础重置：统一盒模型，避免意外边距 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body, ul, li {
+    margin: 0;
+    padding: 0;
+}
+ul {
+    list-style: none;
+}
+
+/* 链接样式：优化交互，增加暖色调过渡 */
+a {
+    color: #333; /* 深灰色比纯黑更柔和 */
+    text-decoration: none;
+    transition: all 0.3s ease; /* 统一过渡动画 */
+    position: relative;
+}
+/* 链接下划线动画：hover时从左到右展开 */
+a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 2px;
+    background: #ff7d00; /* 橙色下划线，贴合导航色 */
+    transition: width 0.3s ease;
+}
+a:hover {
+    color: #ff7d00; /* hover变橙色，突出交互 */
+}
+a:hover::after {
+    width: 100%; /* 下划线展开 */
+}
+/* 移除重复的链接状态样式，保持统一 */
+a:link,
+a:visited,
+a:active,
+a:focus {
+    text-decoration: none;
+}
+a:focus {
+    outline: 2px solid rgba(255, 125, 0, 0.3); /* 焦点状态加柔和橙色轮廓 */
+    outline-offset: 2px;
+}
+
+/* 轮播图：优化图片显示，增加层次感 */
+.swiper-container {
+    width: 100%;
+    height: 350px;
+    border-radius: 8px; /* 圆角更柔和 */
+    overflow: hidden; /* 裁剪溢出部分，配合圆角 */
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08); /* 轻微阴影，提升层次 */
+    margin-bottom: 15px; /* 与下方内容拉开距离 */
+}
+.carousel-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 保持图片比例，裁剪多余部分，避免变形 */
+    transition: transform 0.6s ease; /* 图片缩放过渡 */
+}
+/* 轮播图hover时轻微放大，增强视觉动感 */
+.swiper-slide:hover .carousel-img {
+    transform: scale(1.02);
+}
+
+/* 灰色背景：更柔和的灰色，避免刺眼 */
+.bg-gray {
+    background-color: #f8f8f8; /* 比#eee更浅，更柔和 */
+    border-radius: 8px; /* 加圆角，避免生硬 */
+}
+
+/* 内边距：上下内边距调整，更合理的间距 */
+.p-10 {
+    padding: 15px 0; /* 上下15px，间距更舒适 */
+}
+
+/* 饮食资讯页面专用样式 */
+.news-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.news-title {
+    font-size: 22px;
+    color: #ff7b00;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.news-title i {
+    margin-right: 10px;
+    font-size: 24px;
+}
+
+.news-count {
+    color: #666;
+    font-size: 14px;
+    margin-left: 15px;
+    background-color: #fff8f0;
+    padding: 3px 10px;
+    border-radius: 12px;
+}
+
+/* 资讯列表布局 */
+.news-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.news-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    text-decoration: none;
+}
+
+.news-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.news-image-container {
+    width: 200px;
+    flex-shrink: 0;
+    height: 150px;
+    overflow: hidden;
+}
+
+.news-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.news-card:hover .news-image {
+    transform: scale(1.05);
+}
+
+.news-content {
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.news-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+    transition: color 0.3s ease;
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.news-card:hover .news-name {
+    color: #ff7b00;
+}
+
+.news-desc {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+}
+
+.news-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: #888;
+    padding-top: 10px;
+    border-top: 1px dashed #f0f0f0;
+}
+
+.news-date {
+    display: flex;
+    align-items: center;
+}
+
+.news-date i {
+    margin-right: 5px;
+    font-size: 12px;
+}
+
+.news-action {
+    text-align: right;
+}
+
+.news-detail {
+    color: #ff7b00;
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.news-detail:hover {
+    background-color: #fff8f0;
+    color: #e66a00;
+}
+
+/* 空状态样式 */
+.empty-news {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.empty-news-icon {
+    font-size: 60px;
+    color: #ffd0b8;
+    margin-bottom: 20px;
+}
+
+.empty-news-text {
+    font-size: 18px;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+/* 响应式调整（与全局样式保持一致） */
+@media (max-width: 768px) {
+    .news-card {
+        flex-direction: column;
+    }
+
+    .news-image-container {
+        width: 100%;
+        height: 180px;
+    }
+
+    .news-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

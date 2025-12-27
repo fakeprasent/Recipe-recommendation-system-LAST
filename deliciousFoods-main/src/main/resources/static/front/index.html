@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="pragma" content="no-cache"/>
+    <meta http-equiv="content-type" content="no-cache, must-revalidate"/>
+    <meta http-equiv="expires" content="Wed, 26 Feb 1997 08:21:57 GMT"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美食家园 - 发现美食的乐趣</title>
+    <link href="css/swiper-5.4.5/swiper.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/my.css" rel="stylesheet">
+    <link href="css/nav.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        /* 全局样式优化 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "Helvetica Neue", sans-serif;
+            color: #333;
+            background-color: #f9f7f5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            border-radius: 3px;
+            background: rgba(255, 123, 0, 0.3);
+            transition: background 0.3s ease;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 123, 0, 0.6);
+        }
+
+        /* 轮播图样式 */
+        .swiper-container {
+            width: 100%;
+            height: 420px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .carousel-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .swiper-slide:hover .carousel-img {
+            transform: scale(1.03);
+        }
+
+        .swiper-pagination-bullet {
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.6);
+            opacity: 1;
+        }
+
+        .swiper-pagination-bullet-active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .swiper-button-prev,
+        .swiper-button-next {
+            color: white;
+            background: rgba(0, 0, 0, 0.2);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            margin-top: -22px;
+            transition: background 0.3s ease;
+        }
+
+        .swiper-button-prev:hover,
+        .swiper-button-next:hover {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .swiper-button-prev::after,
+        .swiper-button-next::after {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* 内容区域标题 */
+        .section-title {
+            padding: 15px 0;
+            font-size: 24px;
+            color: #ff7b00;
+            font-weight: bold;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 3px;
+            background-color: #ff7b00;
+            border-radius: 3px;
+        }
+
+        /* 菜谱展示区 */
+        .recipes-container, .ingredients-container {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px 30px;
+        }
+
+        .recipe-item {
+            width: 25%;
+            padding: 0 10px 25px;
+        }
+
+        .recipe-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .recipe-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .recipe-card:hover .recipe-img {
+            transform: scale(1.05);
+        }
+
+        .recipe-info {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recipe-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .recipe-card:hover .recipe-name {
+            color: #ff7b00;
+        }
+
+        .recipe-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .recipe-tips {
+            color: #ff7b00;
+            font-weight: 500;
+        }
+
+        /* 食材展示区 */
+        .ingredient-item {
+            width: 20%;
+            padding: 0 10px 25px;
+        }
+
+        .ingredient-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .ingredient-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .ingredient-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .ingredient-card:hover .ingredient-img {
+            transform: scale(1.05);
+        }
+
+        .ingredient-name {
+            font-size: 18px;
+            font-weight: bold;
+            padding: 15px;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .ingredient-card:hover .ingredient-name {
+            color: #ff7b00;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .recipe-item {
+                width: 33.333%;
+            }
+            .ingredient-item {
+                width: 25%;
+            }
+            .swiper-container {
+                height: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .recipe-item {
+                width: 50%;
+            }
+            .ingredient-item {
+                width: 33.333%;
+            }
+            .nav-item a {
+                padding: 0 12px;
+                font-size: 14px;
+            }
+            .swiper-container {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .recipe-item, .ingredient-item {
+                width: 100%;
+            }
+            .main-nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-item {
+                flex: 1;
+                text-align: center;
+            }
+            .nav-item a {
+                padding: 0 8px;
+                font-size: 13px;
+            }
+            .swiper-container {
+                height: 200px;
+            }
+            .section-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div id="wrapper" style="padding-bottom: 40px;">
+    <div class="container">
+        <!-- 头部开始 -->
+        <div class="nx-header">
+            <div class="main-nav"></div>
+        </div>
+        <!-- 头部结束 -->
+    </div>
+
+    <div class="container">
+        <div class="col-md-12 p-0">
+            <div class="row">
+                <div class="swiper-container">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide"><img class="carousel-img" src="/front/img/carousel/pexels-senuscape-728360-2313686.jpg" alt="美食轮播图1"></div>
+                        <div class="swiper-slide"><img class="carousel-img" src="/front/img/carousel/4.jpg" alt="美食轮播图2"></div>
+                        <div class="swiper-slide"><img class="carousel-img" src="/front/img/carousel/5.jpg" alt="美食轮播图3"></div>
+                        <div class="swiper-slide"><img class="carousel-img" src="/front/img/carousel/6.jpg" alt="美食轮播图4"></div>
+                    </div>
+                    <!-- 分页器 -->
+                    <div class="swiper-pagination"></div>
+                    <!-- 导航按钮 -->
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- 每日精选菜谱 -->
+        <div class="section-title"><i class="fa fa-fire"></i> 每日精选菜谱</div>
+        <div class="recipes-container">
+            <div class="recipe-item" v-for="item in tableData" :key="item.id">
+                <a :href="'foodsMenuInfoDetail.html?id='+item.id" class="recipe-card">
+                    <div style="overflow: hidden; height: 200px;">
+                        <img class="recipe-img" :src='"/files/download/" + item.fileId' :alt="item.name">
+                    </div>
+                    <div class="recipe-info">
+                        <div class="recipe-name">{{item.name}}</div>
+                        <div class="recipe-desc"><span class="recipe-tips">#{{item.tips}}#</span> {{item.description}}</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- 热门食材 -->
+        <div class="section-title"><i class="fa fa-leaf"></i> 热门食材</div>
+        <div class="ingredients-container">
+            <div class="ingredient-item" v-for="item in materialTableData" :key="item.id">
+                <a :href="'foodsMaterialInfoDetail.html?id='+item.id" class="ingredient-card">
+                    <div style="overflow: hidden; height: 180px;">
+                        <img class="ingredient-img" :src='"/files/download/" + item.fileId' :alt="item.name">
+                    </div>
+                    <div class="ingredient-name">{{item.name}}</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--js库文件-->
+<script src="js/jquery-1.10.2.js"></script>
+<script src="js/vue2.6.11/axios.js"></script>
+<script src="js/vue2.6.11/vue.min.js"></script>
+<script src="js/swiper-5.4.5/swiper.min.js"></script>
+<script src="js/nav-common.js"></script>
+
+<script>
+    $(function () {
+        // 初始化轮播图
+        var mySwiper = new Swiper('.swiper-container', {
+            autoplay: {
+                delay: 5000,
+                disableOnInteraction: false
+            },
+            loop: true,
+            speed: 1000, // 调整为更流畅的过渡速度
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+                dynamicBullets: true // 动态分页器，更美观
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev'
+            },
+            // 添加淡入淡出效果
+            effect: 'fade',
+            fadeEffect: {
+                crossFade: true
+            }
+        });
+
+        // 鼠标交互
+        var $swiperSlide = $('.swiper-slide');
+        $swiperSlide.mouseenter(function () {
+            mySwiper.autoplay.stop();
+        }).mouseleave(function () {
+            mySwiper.autoplay.start();
+        });
+    });
+
+    new Vue({
+        el: '#wrapper',
+        data: {
+            tableData: [],  // 菜谱数据
+            materialTableData: [],  // 食材数据
+            user: {},
+            isShow: false
+        },
+        created: function () {
+            // 获取用户信息
+            axios.get('/auth').then(res => {
+                if (res.data.code === '0') {
+                    this.user = res.data.data;
+                    if (this.user.level !== 3) {
+                        this.isShow = true;
+                    }
+                }
+            }).catch(err => {
+                console.error('获取用户信息失败:', err);
+            });
+
+            // 加载数据
+            this.loadTable();
+            this.loadMaTable();
+        },
+        methods: {
+            // 加载菜谱数据
+            loadTable() {
+                axios.get("/foodsMenuInfo/random?size=8")
+                    .then(res => {
+                        if (res.data.code === '0') {
+                            this.tableData = res.data.data;
+                        } else {
+                            alert(res.data.msg);
+                        }
+                    })
+                    .catch(err => {
+                        console.error('加载菜谱失败:', err);
+                        alert('加载菜谱数据失败，请稍后重试');
+                    });
+            },
+            // 加载食材数据
+            loadMaTable() {
+                axios.get("/foodsMaterialInfo/page/all?pageSize=10")
+                    .then(res => {
+                        if (res.data.code === '0') {
+                            this.materialTableData = res.data.data.list;
+                        } else {
+                            alert(res.data.msg);
+                        }
+                    })
+                    .catch(err => {
+                        console.error('加载食材失败:', err);
+                        alert('加载食材数据失败，请稍后重试');
+                    });
+            },
+            // 退出登录
+            logout() {
+                if (confirm('确定要退出登录吗？')) {
+                    axios.get("/logout")
+                        .then(res => {
+                            if (res.data.code === '0') {
+                                location.href = '/front/index.html';
+                            } else {
+                                alert(res.data.msg);
+                            }
+                        })
+                        .catch(err => {
+                            console.error('退出登录失败:', err);
+                            alert('退出登录失败，请稍后重试');
+                        });
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
